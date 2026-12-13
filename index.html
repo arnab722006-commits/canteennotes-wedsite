@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15151d">
+<meta name="description" content="Canteen Notes — a shared library of notes, previous question papers and study resources, made for students by students.">
+<title>Canteen Notes — Your campus. Your community.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d7f36a'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' font-family='sans-serif' fill='%23191a14'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="login" aria-labelledby="loginTitle">
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-top">
+      <div class="logo"><div class="logo-mark" aria-hidden="true">C</div>canteen notes</div>
+      <span data-bot="wave" class="login-bot"></span>
+    </div>
+    <h1 id="loginTitle">Your campus.<br><span class="accent">Your community.</span></h1>
+    <p class="muted">A shared library of notes, previous question papers and study resources — made for students, by students.</p>
+    <label for="studentName">Your name</label>
+    <input class="field" id="studentName" name="name" placeholder="Enter your name" autocomplete="name" required>
+    <label for="college">College</label>
+    <input class="field" id="college" name="college" placeholder="Enter your college name" autocomplete="organization" required>
+    <fieldset class="exams"><legend>Exams at your college</legend>
+      <label class="check"><input type="checkbox" id="exInternal" checked> Internal exams</label>
+      <label class="check"><input type="checkbox" id="exExternal" checked> External exams</label>
+    </fieldset>
+    <p class="form-error" id="loginError" role="alert" hidden></p>
+    <button class="primary block" type="button" data-action="login">Enter Canteen Notes ↗</button>
+    <div class="notice">Prototype sign-in only. Secure accounts and college verification will be connected in a later build.</div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside class="sidebar">
+    <div class="logo"><div class="logo-mark" aria-hidden="true">C</div>canteen notes</div>
+    <nav aria-label="Main">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="home"><span aria-hidden="true">⌂</span>Home</button>
+      <button class="nav" data-page="papers"><span aria-hidden="true">▤</span>Question papers</button>
+      <button class="nav" data-page="notes"><span aria-hidden="true">▧</span>Notes &amp; resources</button>
+      <button class="nav" data-page="saved"><span aria-hidden="true">♡</span>Saved<i class="count" id="savedCount" hidden></i></button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav" data-page="uploads"><span aria-hidden="true">↑</span>My uploads</button>
+      <button class="nav" data-action="buddy"><span class="mini-bot" data-bot="" aria-hidden="true"></span>Buddy AI</button>
+      <button class="nav" data-action="tour"><span aria-hidden="true">?</span>Take the tour</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="who"><div class="avatar" id="sideAvatar" aria-hidden="true">A</div><div><strong id="whoName">Student</strong><small id="whoCollege"></small></div></div>
+      <button class="nav" data-action="signout"><span aria-hidden="true">↪</span>Sign out</button>
+      <div class="credit">Made by Arnab Biswas</div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <div class="search">
+        <label class="sr-only" for="searchInput">Search resources</label>
+        <input id="searchInput" type="search" placeholder="Search notes, subjects, papers…  ( / )" autocomplete="off">
+      </div>
+      <div class="top-actions">
+        <button class="secondary" id="uploadTop" data-action="upload">＋ Upload<span class="wide-only"> resource</span></button>
+        <button class="avatar signout-mini" id="avatar" data-action="signout" aria-label="Sign out" title="Sign out">A</button>
+      </div>
+    </div>
+
+    <section id="page-home" class="page">
+      <div class="welcome">
+        <div><div class="eyebrow">THE STUDENT HUB</div><h1>Hey, <span id="helloName">there</span> 👋</h1><p>Your next study breakthrough starts here.</p></div>
+        <button class="primary" data-action="upload">＋ Share a resource</button>
+      </div>
+      <div class="hero">
+        <div><h2>Good notes deserve to be shared.</h2><p>Find what you need, help someone else prepare, and make campus life a little easier.</p></div>
+        <button class="primary" data-page="papers">Explore library ↗</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="section-head"><h2>Explore your library</h2><button class="text-button" data-page="notes">View all →</button></div>
+      <div class="grid">
+        <button class="tile purple" data-page="papers"><div class="emoji" aria-hidden="true">📝</div><h3>Question papers</h3><p>Previous year papers &amp; practice</p></button>
+        <button class="tile orange" data-page="notes" data-filter="Notes"><div class="emoji" aria-hidden="true">📚</div><h3>Class notes</h3><p>Notes shared by students</p></button>
+        <button class="tile blue" data-action="pdfmaker"><div class="emoji" aria-hidden="true">📷</div><h3>Photos → PDF</h3><p>Turn note photos into one PDF</p></button>
+        <button class="tile green" data-action="buddy"><span class="tile-bot" data-bot="wave" aria-hidden="true"></span><h3>Buddy AI</h3><p>Your personal study companion</p></button>
+      </div>
+      <div class="section-head"><h2>Subjects</h2><span class="muted small">Grows as people upload</span></div>
+      <div class="subjects" id="subjects"></div>
+      <div class="section-head"><h2>Recently shared</h2><button class="text-button" data-page="notes">Browse library →</button></div>
+      <div class="resource-list" id="homeResources"></div>
+    </section>
+
+    <section id="page-papers" class="page" hidden>
+      <div class="eyebrow">EXAM PREPARATION</div><h1>Question papers</h1><p class="muted">Find previous exam papers and practise with confidence.</p>
+      <div class="tabs" id="paperTabs" role="tablist" aria-label="Exam type"></div>
+      <div class="chips" id="paperChips" aria-label="Filter by subject"></div>
+      <div class="section-head"><h2 id="paperTitle">Internal exam papers</h2><span class="muted small">Shared library</span></div>
+      <div class="resource-list" id="paperResources"></div>
+      <p class="notice">Showing the exam types your college has. Sign out to change them.</p>
+    </section>
+
+    <section id="page-notes" class="page" hidden>
+      <div class="eyebrow">SHARED KNOWLEDGE</div><h1>Notes &amp; resources</h1><p class="muted">Student-shared material, all in one place.</p>
+      <div class="chips" id="chips" aria-label="Filter by subject"></div>
+      <div class="resource-list" id="allResources"></div>
+    </section>
+
+    <section id="page-saved" class="page" hidden>
+      <div class="eyebrow">YOUR COLLECTION</div><h1>Saved resources</h1><p class="muted">Resources you bookmark will appear here.</p>
+      <div class="resource-list" id="savedResources"></div>
+    </section>
+
+    <section id="page-uploads" class="page" hidden>
+      <div class="eyebrow">YOUR CONTRIBUTIONS</div><h1>My uploads</h1><p class="muted">Everything you share is visible to every student on Canteen Notes.</p>
+      <div class="resource-list" id="myResources"></div>
+      <button class="primary mt" data-action="upload">＋ Upload resource</button>
+    </section>
+  </main>
+</div>
+
+<button class="buddy-fab" id="buddyFab" data-action="buddy-toggle" aria-expanded="false" aria-controls="buddyPanel" hidden><span data-bot="" aria-hidden="true"></span><b>Ask Buddy</b></button>
+<div class="buddy-panel" id="buddyPanel" role="dialog" aria-label="Buddy AI chat" hidden>
+  <div class="buddy-head"><div class="bh-left"><span id="buddyHeadBot" data-bot="" aria-hidden="true"></span><strong>Buddy <span class="accent">AI</span></strong></div><button class="text-button" data-action="buddy-toggle" aria-label="Close chat">✕</button></div>
+  <div class="buddy-body" id="buddyMessages" aria-live="polite">
+    <div class="bubble">Hey! I'm Buddy, your study companion. I can help explain topics, make revision notes and create practice questions. What are you studying today?</div>
+  </div>
+  <div class="suggest" id="buddySuggest">
+    <button data-suggest="Show me around">Show me around</button>
+    <button data-suggest="How do I turn photos into a PDF?">Photos → PDF?</button>
+    <button data-suggest="Make revision notes on microeconomics">Revision notes</button>
+  </div>
+  <form class="buddy-input" id="buddyForm">
+    <label class="sr-only" for="buddyText">Message Buddy</label>
+    <input id="buddyText" placeholder="Ask Buddy something…" autocomplete="off">
+    <button class="primary" type="button" data-action="buddy-send">Send</button>
+  </form>
+  <div class="notice pad">Demo interface: connect an AI service to enable real study answers.</div>
+</div>
+
+<div id="tour" class="tour" role="dialog" aria-label="Quick tour with Buddy" hidden></div>
+<div class="credit-fixed">Made by Arnab Biswas</div>
+<div id="modalHost"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
